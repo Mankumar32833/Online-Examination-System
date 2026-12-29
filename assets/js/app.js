@@ -1,4 +1,4 @@
-// Online Exam System – global JS
+// Examora – global JS
 (function () {
   'use strict';
 
