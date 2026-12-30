@@ -18,7 +18,7 @@ $activeNav = $activeNav ?? '';
 <meta name="description" content="<?= e(APP_TAGLINE) ?>">
 <title><?= e($pageTitle) ?> · <?= e(APP_NAME) ?></title>
 <script>try { document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('oes-theme') || 'light'); } catch (e) {}</script>
-<link rel="icon" type="image/svg+xml" href="<?= e(base_url('assets/img/examora-mark.svg')) ?>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🎓</text></svg>">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 <link href="<?= e(base_url('assets/css/style.css')) ?>" rel="stylesheet">
@@ -27,7 +27,7 @@ $activeNav = $activeNav ?? '';
 <nav class="navbar navbar-expand-lg sticky-top oes-navbar oes-navbar--<?= e($navRole) ?>">
   <div class="container">
     <a class="navbar-brand fw-bold" href="<?= e(base_url('index.php')) ?>" aria-label="<?= e(APP_NAME) ?> home">
-      <img class="brand-mark" src="<?= e(base_url('assets/img/examora-mark.svg')) ?>" alt="" width="32" height="32">
+      <span class="brand-mark" aria-hidden="true">OE</span>
       <span class="brand-name"><?= e(APP_NAME) ?><small>EXAM PORTAL</small></span>
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">

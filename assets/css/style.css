@@ -56,7 +56,8 @@ a { text-underline-offset: .18em; }
 .oes-navbar { min-height: 68px; background: var(--oes-surface); border-bottom: 1px solid var(--oes-border); }
 .oes-navbar .container { max-width: 1240px; }
 .navbar-brand { display: inline-flex; align-items: center; gap: .6rem; color: var(--oes-ink); font-size: .98rem; letter-spacing: -.02em; }
-.brand-mark { width: 32px; height: 32px; display: inline-block; flex: 0 0 32px; border-radius: 7px; }
+.brand-mark { width: 32px; height: 32px; display: inline-grid; place-items: center; border-radius: 7px; color: #fff; background: var(--oes-primary); font-size: .75rem; font-weight: 750; letter-spacing: .02em; }
+[data-bs-theme="dark"] .brand-mark { color: #152119; }
 .brand-name { display: flex; flex-direction: column; line-height: 1.1; }
 .brand-name small { margin-top: .18rem; color: var(--oes-muted); font-size: .58rem; font-weight: 650; letter-spacing: .12em; }
 .navbar-nav .nav-link { padding: .52rem .7rem !important; border-radius: 6px; color: var(--oes-muted); font-size: .87rem; }

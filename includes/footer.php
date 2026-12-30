@@ -2,7 +2,7 @@
   <div class="container">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
       <a class="navbar-brand fw-semibold text-decoration-none" href="<?= e(base_url('index.php')) ?>">
-        <img class="brand-mark" src="<?= e(base_url('assets/img/examora-mark.svg')) ?>" alt="" width="32" height="32">
+        <span class="brand-mark" aria-hidden="true">OE</span>
         <span class="brand-name"><?= e(APP_NAME) ?><small>EXAM PORTAL</small></span>
       </a>
       <nav class="d-flex flex-wrap gap-3 small" aria-label="Footer navigation">

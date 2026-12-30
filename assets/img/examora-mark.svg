@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-labelledby="title">
-  <title id="title">Examora</title>
-  <rect width="48" height="48" rx="11" fill="#245b46"/>
-  <path d="M15 10h13l7 7v20H15z" fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="2.5"/>
-  <path d="M28 10v8h7M19 23h11" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
-  <path d="m19 30 3.5 3.5L30 26" fill="none" stroke="#e2a273" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"/>
-</svg>
