@@ -1,254 +1,80 @@
-# 🎓 EXAMBRIDGE
+# EXAMBRIDGE
 
-> A modern, secure, **PHP 8 + MySQL** online examination platform — designed to be a great college mini-project and a clean, production-quality codebase to learn from.
+EXAMBRIDGE is a PHP and MySQL web app for creating online exams, taking timed assessments, and reviewing results. It includes student accounts, an administrator workspace, quiz and question management, attempt history, analytics, feedback, and CSV or print-ready reports.
 
-[![PHP](https://img.shields.io/badge/PHP-8.0%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
-[![MySQL](https://img.shields.io/badge/MySQL-5.7%2B-4479A1?logo=mysql&logoColor=white)](https://www.mysql.com/)
-[![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contributing)
+## Features
 
----
+- Student sign-in, dashboard, exam catalogue, timed exam taking, results, history, and leaderboard
+- Admin dashboard, quiz and question management, student account management, attempts, analytics, and feedback inbox
+- Published exams are visible to students; admins can save exams as unpublished while preparing them
+- Light and dark appearance, responsive layouts, CSRF protection, password hashing, and prepared database queries
 
-## ✨ Features
+## Requirements
 
-- 🔐 **Role-based authentication** — separate student and admin flows, bcrypt-hashed passwords, CSRF protection, session regeneration on login.
-- ⏱️ **Timed exams** — per-quiz countdown timer with auto-submit, anti-leave warning, and a question palette for jumping around.
-- 🧠 **Instant grading & detailed breakdown** — see correct/wrong/skipped answers and the actual correct option per question.
-- 📊 **Charts & analytics** — score trends, accuracy by topic, attempts-over-time (powered by Chart.js).
-- 🏆 **Leaderboard** — global ranking by total marks earned.
-- 📄 **PDF / CSV export** — print-ready PDF reports of any attempt + bulk CSV exports for admins.
-- 🛠️ **Full admin panel** — CRUD for quizzes/questions, manage students, view all attempts, read feedback, system analytics.
-- 🌗 **Dark / light mode** with theme persistence.
-- 📱 **Mobile-friendly** Bootstrap 5 UI.
-- 🛡️ **Secure by default** — PDO prepared statements everywhere, strict SQL mode, HTML escaping, CSRF tokens on every form.
+- PHP 8.0 or newer with PDO MySQL enabled
+- MySQL 5.7+ or MariaDB 10.3+
+- Apache or another PHP-enabled web server (XAMPP, WAMP, or MAMP works for local development)
+- A browser with JavaScript enabled
 
----
+Bootstrap, Bootstrap Icons, and Chart.js are loaded from CDNs, so the browser needs access to those CDNs for the full interface and charts.
 
-## 🖼️ Screenshots
+## Run locally
 
-### Landing page
-> Hero section with live exam preview + feature grid.
+1. Place this project in your web server's document root. With a typical XAMPP install, that is `htdocs/exambridge`.
+2. Start Apache and MySQL.
+3. Open `config/config.php` and set `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASS` for your MySQL server. The default database name is `online_exam_system`.
+4. Visit `http://localhost/exambridge/install.php` (adjust the URL if you used a different folder).
+5. Enter a name, email, and password to create the first administrator. The password must be at least 6 characters.
+6. Optionally leave **create demo student** selected. The installer creates `student@exambridge.local` with password `student@123`.
+7. Sign in at `/admin/login.php` as the administrator or `/login.php` as a student.
+8. Remove or restrict access to `install.php` after setup, especially on a server reachable by other people.
 
-![Landing page](assets/img/screenshots/landing.png)
+The MySQL account used by the installer needs permission to create the configured database and tables. The installer imports `database/schema.sql`, which creates the database named in `config/config.php` and adds sample exam content.
 
-### Student dashboard
-> At-a-glance KPI cards, score-trend chart (Chart.js), and recent attempts.
+For the full first-run walkthrough and account roles, see [LOGIN.md](LOGIN.md).
 
-![Student dashboard](assets/img/screenshots/dashboard.png)
+## Roles
 
-### Timed exam
-> Sticky countdown timer, sticky question palette, and accessible radio options. Auto-submits at zero.
+The current app has two account roles: **admin** and **student**. A separate teacher role is not implemented. A teacher who needs to author or manage exams must use an admin account, which has access to all administration features. Avoid sharing one admin password among multiple people; use individual admin accounts only if they are provisioned directly in the database, because the admin UI currently creates and manages student accounts only.
 
-![Timed exam](assets/img/screenshots/exam.png)
+Students use the student sign-in page and can take published exams, review their own results and history, and send feedback. Admins use the admin sign-in page and can manage exams, questions, student accounts, attempts, analytics, and feedback.
 
-### Result page
-> Animated score ring, pass/fail grade, per-question breakdown, and PDF / CSV export buttons.
+## Main routes
 
-![Result](assets/img/screenshots/result.png)
+| Page | Route | Access |
+| --- | --- | --- |
+| Home | `/index.php` | Public |
+| Student sign-in | `/login.php` | Student |
+| Admin sign-in | `/admin/login.php` | Admin |
+| Student dashboard | `/dashboard.php` | Student |
+| Exam catalogue | `/exams.php` | Student |
+| Admin dashboard | `/admin/dashboard.php` | Admin |
+| Setup installer | `/install.php` | Initial setup only |
 
-### Admin dashboard
-> System KPIs, 14-day attempts bar chart, and a live feed of recent attempts.
+## Project layout
 
-![Admin dashboard](assets/img/screenshots/admin-dashboard.png)
-
-### Admin analytics
-> 30-day attempts trend, accuracy doughnut by topic, and a per-quiz summary table.
-
-![Admin analytics](assets/img/screenshots/admin-analytics.png)
-
----
-
-## 🚀 Quick start (XAMPP / WAMP / MAMP)
-
-This project was deliberately designed to require **no Composer, no Node, no build step**. If you've got XAMPP running, you can be live in under two minutes.
-
-### 4. Sign in
-
-- **Student**: <http://localhost/exambridge/login.php>
-- **Admin**:   <http://localhost/exambridge/admin/login.php>
-
-That's it. 🎉
-
----
-
-## 🏗️ Project structure
-
-```
-exambridge/
-├── index.php              Landing page (with feature tour)
-├── install.php            One-time installer (delete after use)
-├── login.php              Student sign-in
-├── register.php           Student sign-up
-├── logout.php
-├── dashboard.php          Student dashboard (stats + trend chart)
-├── exams.php              Browse / filter available exams
-├── take-exam.php          Timed exam UI with question palette
-├── submit-exam.php        Grading + persistence
-├── result.php             Result page with detailed breakdown
-├── history.php            All attempts + accuracy chart
-├── leaderboard.php        Global top-50 ranking
-├── profile.php            Edit profile + change password
-├── feedback.php           Submit feedback / bug report
-├── export.php             CSV + printable-PDF export
-│
-├── admin/                 Admin panel (role: admin)
-│   ├── login.php
-│   ├── dashboard.php      KPIs + attempts chart + recent activity
-│   ├── quizzes.php        Quiz CRUD
-│   ├── questions.php      Question CRUD with options
-│   ├── attempts.php       View / filter / CSV-export all attempts
-│   ├── users.php          Manage students (toggle, delete)
-│   ├── feedback.php       Read & manage feedback
-│   └── analytics.php      System-wide analytics
-│
-├── includes/              Shared PHP — db, auth, header, footer, helpers
-├── config/                Application config
-├── database/
-│   └── schema.sql         Full schema + sample content
-├── assets/
-│   ├── css/style.css      Custom theme
-│   ├── js/app.js          Timer, theme toggle, helpers
-│   └── img/
-└── uploads/               (reserved)
+```text
+admin/                 Admin pages for quizzes, questions, users, attempts, and analytics
+assets/css/style.css   Application styles
+assets/js/app.js       Theme, timer, navigation, and interface behaviors
+config/config.php      Database and application settings
+database/schema.sql    Database schema and sample content
+includes/              Shared authentication, database, layout, and helper code
+install.php            One-time database and first-admin setup
+LOGIN.md               Setup and account-role walkthrough
 ```
 
----
+## Configuration notes
 
-## 🗃️ Database schema
+- `APP_NAME` controls the brand shown in page titles and shared navigation.
+- `APP_DEBUG` is enabled in the development config. Set it to `false` on a public deployment so PHP errors are not shown to visitors.
+- `APP_TIMEZONE` controls PHP date and time formatting.
+- `DB_NAME` defaults to `online_exam_system` for compatibility with the provided schema.
 
-7 normalised tables with proper foreign keys, indexes, and `utf8mb4` charset:
+## Security and deployment
 
-| Table              | Purpose                                       |
-| ------------------ | --------------------------------------------- |
-| `users`            | Students + admins (role-based)                 |
-| `quizzes`          | Quiz metadata (title, duration, passing %)     |
-| `questions`        | Questions belonging to a quiz                  |
-| `options`          | Choices for each question (one correct)        |
-| `attempts`         | One row per submitted exam attempt             |
-| `attempt_answers`  | Per-question record of what the student picked |
-| `feedback`         | User feedback / bug reports                    |
+Use HTTPS on any public deployment, set a strong MySQL password, set `APP_DEBUG` to `false`, and remove or block `install.php` after setup. Give the web server only the permissions it needs, and back up the database before upgrades or maintenance. The app hashes passwords with PHP's password hashing functions and uses CSRF tokens on state-changing forms.
 
-Full DDL lives in [`database/schema.sql`](database/schema.sql).
+## License
 
----
-
-## 🛡️ Security model
-
-This project deliberately demonstrates a **modern, secure baseline** for PHP web apps:
-
-- **Passwords** stored with `password_hash(PASSWORD_BCRYPT)` and verified with `password_verify`.
-- **All SQL** uses **PDO prepared statements** — zero string interpolation into queries.
-- **CSRF tokens** on every state-changing form (and verified server-side).
-- **Session security**: HttpOnly + SameSite=Lax cookies, regeneration on login, distinct session name.
-- **Output escaping**: every dynamic value goes through `htmlspecialchars(..., ENT_QUOTES)` via the `e()` helper.
-- **Strict SQL mode** enabled at connection time.
-- **Time-taken** is computed server-side (session-tracked) — students can't fake their timer client-side.
-
----
-
-## 🧪 Default credentials
-
-After running the installer, you can sign in with whatever you set up. If you accepted the defaults during install:
-
-| Role    | Email               | Password      |
-| ------- | ------------------- | ------------- |
-| Admin   | _whatever you chose_ | _whatever you chose_ |
-| Student | `student@exambridge.local` | `student@123` |
-
-> ⚠️ **Change these in any non-local environment.**
-
----
-
-## 🛠️ Tech stack
-
-- **Backend**: PHP 8.0+, PDO
-- **Database**: MySQL 5.7+ / MariaDB 10.3+
-- **Frontend**: Bootstrap 5.3, Chart.js 4, vanilla JS
-- **No build tools required** — Bootstrap and Chart.js are loaded from a CDN
-
----
-
-## 🧩 Extending it
-
-Some ideas to take this further as a college project:
-
-- 📧 Email-based password reset (PHPMailer + SMTP)
-- 🎲 Randomised question order per attempt
-- 🖼️ Image-based questions (upload to `uploads/`)
-- 🧮 Negative marking / weighted scoring
-- 🌐 i18n with `gettext`
-- 📤 Bulk import questions from CSV
-- 🤝 Per-course / per-department quiz tagging
-- 📡 REST API on top of the same DB for a future React/Vue frontend
-
-PRs welcome — see [Contributing](#contributing) below.
-
----
-
-## ❓ Troubleshooting
-
-**"Database connection failed"**
-→ Check `config/config.php` host/user/password match your MySQL setup. Default XAMPP has user `root` with no password.
-
-**"Database unavailable" in production**
-→ Set `APP_DEBUG = false` in config to hide the error details (and check `error_log`).
-
-**"Invalid or expired CSRF token"**
-→ Your session likely expired. Reload the form. If it persists, check that `session.save_path` is writable.
-
-**Want to reset everything?**
-→ In phpMyAdmin: drop the `online_exam_system` database, then re-run `install.php`.
-
----
-
-## 🤝 Contributing
-
-This codebase is intentionally readable and minimal — perfect for college students who want to learn PHP fundamentals and contribute back.
-
-1. Fork the repo
-2. Create a feature branch (`git checkout -b feat/awesome-thing`)
-3. Commit (`git commit -m 'feat: add awesome thing'`)
-4. Push (`git push origin feat/awesome-thing`)
-5. Open a Pull Request
-
-Issues, bug reports, and feature requests are all welcome.
-
----
-
-## 📜 License
-
-[MIT](LICENSE) — use it freely in your projects (yes, including your college submission). Attribution appreciated but not required.
-
----
-
-## 💬 Credits
-
-
-
-If this helped your project, consider giving the repo a ⭐ on GitHub!
-
----
-
-## 🌐 Connect with the developer
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Aashana-0A66C2?logo=linkedin&logoColor=white&style=for-the-badge)](https://in.linkedin.com/in/aashana1012)
-[![GitHub](https://img.shields.io/badge/GitHub-aashishbharti04-181717?logo=github&logoColor=white&style=for-the-badge)](https://github.com/aashishbharti04)
-[![YouTube](https://img.shields.io/badge/YouTube-@CodeWithAsur-FF0000?logo=youtube&logoColor=white&style=for-the-badge)](https://www.youtube.com/@CodeWithAsur)
-[![Instagram](https://img.shields.io/badge/Instagram-@asurwave1012-E4405F?logo=instagram&logoColor=white&style=for-the-badge)](https://www.instagram.com/asurwave1012)
-[![Gmail](https://img.shields.io/badge/Email-aashish@marketdoctorsonline.com-EA4335?logo=gmail&logoColor=white&style=for-the-badge)](mailto:aashish@marketdoctorsonline.com)
-
-📺 **Subscribe to [@CodeWithAsur](https://www.youtube.com/@CodeWithAsur)** for more PHP / full-stack web-dev tutorials and project walkthroughs!
-
----
-
-<div align="center">
-
-**© 2026 EXAMBRIDGE · Crafted by [Aashish Bharti](https://github.com/aashishbharti04)** &middot; Licensed under [MIT](LICENSE)
-
-*All rights reserved.*
-
-</div>
-#   o n l i n e - e x a m - s y s t e m 
- 
- 
+See [LICENSE](LICENSE).
