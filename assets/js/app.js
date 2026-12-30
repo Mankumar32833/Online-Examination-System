@@ -1,4 +1,4 @@
-// Online Exam System – global JS
+// EXAMBRIDGE – global JS
 (function () {
   'use strict';
 

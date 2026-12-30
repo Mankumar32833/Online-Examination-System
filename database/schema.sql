@@ -1,5 +1,5 @@
 -- ============================================================
--- Online Exam System (OES) – Database schema + sample content
+-- EXAMBRIDGE – Database schema + sample content
 -- ============================================================
 -- Compatible with MySQL 5.7+ / MariaDB 10.3+ (PHP 8.0+).
 -- Engine: InnoDB | Charset: utf8mb4

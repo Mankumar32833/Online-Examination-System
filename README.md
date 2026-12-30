@@ -1,4 +1,4 @@
-# 🎓 Online Exam System
+# 🎓 EXAMBRIDGE
 
 > A modern, secure, **PHP 8 + MySQL** online examination platform — designed to be a great college mini-project and a clean, production-quality codebase to learn from.
 
@@ -65,8 +65,8 @@ This project was deliberately designed to require **no Composer, no Node, no bui
 
 ### 4. Sign in
 
-- **Student**: <http://localhost/online-exam-system/login.php>
-- **Admin**:   <http://localhost/online-exam-system/admin/login.php>
+- **Student**: <http://localhost/exambridge/login.php>
+- **Admin**:   <http://localhost/exambridge/admin/login.php>
 
 That's it. 🎉
 
@@ -75,7 +75,7 @@ That's it. 🎉
 ## 🏗️ Project structure
 
 ```
-online-exam-system/
+exambridge/
 ├── index.php              Landing page (with feature tour)
 ├── install.php            One-time installer (delete after use)
 ├── login.php              Student sign-in
@@ -154,7 +154,7 @@ After running the installer, you can sign in with whatever you set up. If you ac
 | Role    | Email               | Password      |
 | ------- | ------------------- | ------------- |
 | Admin   | _whatever you chose_ | _whatever you chose_ |
-| Student | `student@oes.local` | `student@123` |
+| Student | `student@exambridge.local` | `student@123` |
 
 > ⚠️ **Change these in any non-local environment.**
 
@@ -244,7 +244,7 @@ If this helped your project, consider giving the repo a ⭐ on GitHub!
 
 <div align="center">
 
-**© 2026 Online Exam System · Crafted by [Aashish Bharti](https://github.com/aashishbharti04)** &middot; Licensed under [MIT](LICENSE)
+**© 2026 EXAMBRIDGE · Crafted by [Aashish Bharti](https://github.com/aashishbharti04)** &middot; Licensed under [MIT](LICENSE)
 
 *All rights reserved.*
 

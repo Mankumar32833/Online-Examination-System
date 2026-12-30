@@ -1,6 +1,6 @@
 <?php
 /**
- * Online Exam System – Application config.
+ * EXAMBRIDGE – Application config.
  *
  * Copy this file to config.local.php to override per-environment.
  * Anything in config.local.php is gitignored.
@@ -17,7 +17,7 @@ const DB_PASS = '';
 const DB_CHARSET = 'utf8mb4';
 
 // ---------- Application ----------
-const APP_NAME       = 'Online Exam System';
+const APP_NAME       = 'EXAMBRIDGE';
 const APP_TAGLINE    = 'A modern, secure platform for college quizzes & exams';
 const APP_TIMEZONE   = 'Asia/Kolkata';
 const APP_DEBUG      = true; // set false in production

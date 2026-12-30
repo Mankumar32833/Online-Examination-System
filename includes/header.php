@@ -27,7 +27,7 @@ $activeNav = $activeNav ?? '';
 <nav class="navbar navbar-expand-lg sticky-top oes-navbar oes-navbar--<?= e($navRole) ?>">
   <div class="container">
     <a class="navbar-brand fw-bold" href="<?= e(base_url('index.php')) ?>" aria-label="<?= e(APP_NAME) ?> home">
-      <span class="brand-mark" aria-hidden="true">OE</span>
+      <span class="brand-mark" aria-hidden="true">EB</span>
       <span class="brand-name"><?= e(APP_NAME) ?><small>EXAM PORTAL</small></span>
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">

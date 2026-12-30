@@ -65,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $pdo = db();
 
                 $hash = password_hash($adminPass, PASSWORD_ALGO);
-                $stmt = $pdo->prepare("INSERT INTO users (name,email,password_hash,role,is_active,gender,college) VALUES (?,?,?,'admin',1,'O','OES HQ')
+                $stmt = $pdo->prepare("INSERT INTO users (name,email,password_hash,role,is_active,gender,college) VALUES (?,?,?,'admin',1,'O','EXAMBRIDGE HQ')
                                        ON DUPLICATE KEY UPDATE name=VALUES(name), password_hash=VALUES(password_hash), role='admin', is_active=1");
                 $stmt->execute([$adminName, $adminEmail, $hash]);
 
@@ -73,7 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $demoHash = password_hash('student@123', PASSWORD_ALGO);
                     $stmt = $pdo->prepare("INSERT INTO users (name,email,password_hash,role,is_active,gender,college,mobile) VALUES (?,?,?,'student',1,?,?,?)
                                            ON DUPLICATE KEY UPDATE name=VALUES(name), password_hash=VALUES(password_hash)");
-                    $stmt->execute(['Demo Student', 'student@oes.local', $demoHash, 'M', 'Demo College', '9876543210']);
+                    $stmt->execute(['Demo Student', 'student@exambridge.local', $demoHash, 'M', 'Demo College', '9876543210']);
                 }
 
                 $done = true;
@@ -125,7 +125,7 @@ include __DIR__ . '/includes/header.php';
             </div>
             <div class="mb-3">
               <label class="form-label">Admin email</label>
-              <input class="form-control" type="email" name="admin_email" required value="<?= e($_POST['admin_email'] ?? 'admin@oes.local') ?>">
+              <input class="form-control" type="email" name="admin_email" required value="<?= e($_POST['admin_email'] ?? 'admin@exambridge.local') ?>">
             </div>
             <div class="mb-3">
               <label class="form-label">Admin password</label>
@@ -134,7 +134,7 @@ include __DIR__ . '/includes/header.php';
             <div class="form-check mb-4">
               <input class="form-check-input" type="checkbox" name="create_demo" id="demoChk" checked>
               <label class="form-check-label" for="demoChk">
-                Also create a demo student (<code>student@oes.local</code> / <code>student@123</code>)
+                Also create a demo student (<code>student@exambridge.local</code> / <code>student@123</code>)
               </label>
             </div>
             <button class="btn btn-primary btn-lg w-100">
